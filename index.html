@@ -18,6 +18,8 @@
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
     .card strong { display: block; color: var(--fg); }
     .card span { color: var(--muted); font-size: .9rem; }
+    a.card { display: block; text-decoration: none; }
+    a.card:hover { border-color: var(--muted); }
     a { color: inherit; }
     footer { font-size: .85rem; color: var(--muted); }
   </style>
@@ -31,6 +33,10 @@
       <strong>Screensun</strong>
       <span>Sunlight from your window, on your Mac desktop. Coming soon.</span>
     </div>
+    <a class="card" href="https://yournextread.vercel.app">
+      <strong>nextread</strong>
+      <span>Tell it what you've read and get your next book. Free, no sign-up.</span>
+    </a>
     <footer><a href="https://github.com/gadots">github.com/gadots</a></footer>
   </main>
 </body>
