@@ -1,0 +1,13 @@
+[
+  {
+    "name": "nextread",
+    "category": { "en": "Web app", "es": "App web" },
+    "tagline": {
+      "en": "Tell it what you've read and get your next book. Free, no sign-up.",
+      "es": "Contale qué leíste y te dice cuál es tu próximo libro. Gratis, sin registrarte."
+    },
+    "status": "live",
+    "url": "https://yournextread.vercel.app",
+    "color": "#2f5d50"
+  }
+]

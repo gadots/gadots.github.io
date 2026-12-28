@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gadots.github.io/schema/project.schema.json",
+  "title": "SideQuest Labs project entry",
+  "description": "How a project shows up on the hub. Used for .github/project.json in each project repo and for each entry in projects.manual.json.",
+  "type": "object",
+  "required": ["name", "category", "tagline", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "category": { "$ref": "#/$defs/text", "description": "Short label, like \"Mac app\" or \"Web app\"." },
+    "tagline": { "$ref": "#/$defs/text", "description": "One line on what it does and for whom." },
+    "status": { "enum": ["live", "coming-soon"] },
+    "url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "The project's own page. Can be outside GitHub. Leave out if there is none yet." },
+    "screenshot": { "type": "string", "description": "Path in the project repo (or this repo for manual entries) or an https URL. 16:9 works best." },
+    "icon": { "type": "string", "description": "Square image, path or https URL." },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Card color used when there is no screenshot." },
+    "featured": { "type": "boolean", "description": "Show as the big card at the top. One project at a time." }
+  },
+  "$defs": {
+    "text": {
+      "description": "Plain English text, or an object with en and es.",
+      "oneOf": [
+        { "type": "string", "minLength": 1, "maxLength": 140 },
+        {
+          "type": "object",
+          "required": ["en"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "type": "string", "minLength": 1, "maxLength": 140 },
+            "es": { "type": "string", "minLength": 1, "maxLength": 140 }
+          }
+        }
+      ]
+    }
+  }
+}
