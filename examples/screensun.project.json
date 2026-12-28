@@ -1,0 +1,13 @@
+{
+  "$schema": "https://gadots.github.io/schema/project.schema.json",
+  "name": "Screensun",
+  "category": { "en": "Mac app", "es": "App para Mac" },
+  "tagline": {
+    "en": "Sunlight through a window on your Mac desktop, following the real sun in your city.",
+    "es": "La luz del sol entrando por una ventana en el fondo de tu Mac, siguiendo al sol real de tu ciudad."
+  },
+  "status": "live",
+  "icon": "mac/Screensun/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png",
+  "color": "#6b4a3a",
+  "featured": true
+}
