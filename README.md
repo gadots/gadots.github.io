@@ -8,7 +8,7 @@ Each project keeps its own page in its own repo. The hub is the way in to all of
 
 ## How the page works
 
-`index.html` is a static page with no build step. It reads `projects.json` and draws a featured card plus a grid of the rest. Text shows in Spanish when the browser's first language is Spanish, and in English otherwise (`?lang=es` or `?lang=en` forces one).
+`index.html` is a static page with no build step. It reads `projects.json` and draws one card per project, all the same size, with a "Visit site" button when the project has a page and a "View on GitHub" button when its code is public. The page is in English; project files may still carry a Spanish `es` text, which the page doesn't show.
 
 `projects.json` is the list the page reads. For now it is written by hand; the list Action (#5) will rebuild it every day from:
 
@@ -35,7 +35,7 @@ Fields:
 | `screenshot` | no | 16:9 picture, path or `https://` URL |
 | `icon` | no | Square picture, path or `https://` URL |
 | `color` | no | Card color when there's no screenshot, like `#2f5d50` |
-| `featured` | no | Big card at the top. One project at a time |
+| `featured` | no | Shown first in the list. One project at a time |
 
 Check files with:
 
