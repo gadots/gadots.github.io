@@ -60,7 +60,7 @@
     .mini { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; margin-right: 6px; border-radius: 8px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; text-decoration: none; }
     .mini.main { background: var(--sun); color: #1a1206; border-color: var(--sun); }
 
-    .dock { display: flex; align-items: flex-end; gap: 14px; min-height: 96px; padding: 12px 16px 14px; max-width: 100%; overflow-x: auto; border: 1px solid #33363b; border-radius: 24px;
+    .dock { display: flex; align-items: flex-end; gap: 14px; min-height: 100px; padding: 18px 16px 14px; max-width: 100%; overflow-x: auto; border: 1px solid #33363b; border-radius: 24px;
       background: rgba(28,30,34,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 30px 80px -30px rgba(245,176,74,.45), inset 0 1px 0 rgba(255,255,255,.06); }
     .app { position: relative; flex: none; display: block; width: 68px; height: 68px; transform-origin: 50% 100%; transition: transform .22s cubic-bezier(.3,.7,.4,1.4); text-decoration: none; }
@@ -68,7 +68,7 @@
     .app::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 8px var(--sun); opacity: 0; transition: opacity .2s; }
     .app.on::after { opacity: 1; }
     .app.on { transform: translateY(-6px) scale(1.1); }
-    .app:hover { transform: translateY(-10px) scale(1.25); }
+    .app:hover { transform: translateY(-6px) scale(1.15); }
     .app:has(+ .app:hover), .app:hover + .app { transform: translateY(-4px) scale(1.1); }
     .ico { display: grid; place-items: center; background: #1c2a22; color: #d9a25a; font: 700 22px/1 Georgia, serif; }
     .app .ico { font-size: 34px; }
