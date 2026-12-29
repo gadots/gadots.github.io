@@ -4,137 +4,258 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SideQuest Labs · by gadots</title>
-  <meta name="description" content="SideQuest Labs: small side projects by gadots, each with its own page.">
+  <meta name="description" content="SideQuest Labs: small side projects by gadots, each with its own page and its own code.">
+  <meta name="theme-color" content="#101113">
   <meta property="og:title" content="SideQuest Labs · by gadots">
-  <meta property="og:description" content="Small side projects by gadots, each with its own page.">
+  <meta property="og:description" content="Side quests, shipped. Small tools I build on the side, then use every day.">
   <meta property="og:url" content="https://gadots.github.io/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap">
+  <meta property="og:image" content="https://gadots.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root { color-scheme: light dark;
-      --bg: #f6f3ee; --ink: #1d1915; --dim: #6b625a; --card: #fff; --line: #e3dcd3; --accent: #b4461a; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #141210; --ink: #f3ede6; --dim: #b8aea4; --card: #1f1b18; --line: #332c27; --accent: #ff9a4d; } }
+    @font-face { font-family: "Space Grotesk"; src: url(assets/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { color-scheme: dark; --bg: #101113; --panel: #17191c; --line: #2a2d31; --ink: #f1efe9; --dim: #a3a19b; --sun: #f5b04a; --sun2: #ff7a3d;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
     * { box-sizing: border-box; min-width: 0; }
-    body { margin: 0; background: var(--bg); color: var(--ink);
-      font: 16px/1.55 "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
-    a { color: var(--accent); }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-    header { border-bottom: 1px solid var(--line); }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 12px; flex-wrap: wrap; }
-    .brand { text-decoration: none; color: var(--ink); line-height: 1.1; }
-    .brand b { display: block; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
-    .brand small { font-size: 12px; color: var(--dim); letter-spacing: .02em; }
-    nav { display: flex; gap: 18px; font-size: 15px; font-weight: 600; flex-wrap: wrap; }
-    nav a { color: var(--ink); text-decoration: none; }
-    nav a:hover { color: var(--accent); }
-    .hero { padding: 52px 0 12px; }
-    h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.05; margin: 0 0 12px; letter-spacing: -.02em; max-width: 18ch; }
-    .hero p { font-size: 18px; color: var(--dim); max-width: 56ch; margin: 0; }
-    h2 { font-size: 24px; margin: 44px 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
-      display: grid; grid-template-rows: auto 1fr; }
-    .art { aspect-ratio: 16 / 9; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 26px;
-      background-size: cover; background-position: center; }
-    .art img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 12px 32px rgba(0,0,0,.3); }
-    .body { padding: 18px; display: grid; gap: 8px; align-content: start; grid-template-rows: auto auto 1fr auto; }
-    .cat { font-size: 13px; font-weight: 700; color: var(--accent); }
-    .card h3 { margin: 0; font-size: 22px; line-height: 1.15; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .card h3 small { font-size: 13px; font-weight: 600; color: var(--dim); }
-    .card p { margin: 0; color: var(--dim); }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 10px;
-      font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: transparent; }
-    .btn:hover { border-color: var(--dim); }
-    .btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-    .note { font-size: 13px; color: var(--dim); }
-    .badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
-    .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-    .how div { border-top: 3px solid var(--accent); padding-top: 10px; color: var(--dim); }
-    .how b { display: block; color: var(--ink); }
-    #about p { max-width: 60ch; color: var(--dim); margin: 0; }
-    footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 22px 0; font-size: 14px; color: var(--dim); }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--sun); color: #1a1206; padding: 8px 12px; border-radius: 8px; z-index: 10; }
+    .skip:focus { left: 8px; }
+
+    header { position: sticky; top: 0; z-index: 5; background: rgba(16,17,19,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
+    .mark { width: 28px; height: 28px; border-radius: 8px; flex: none; background: conic-gradient(from 200deg, var(--sun), var(--sun2), #8a3ffc, var(--sun)); box-shadow: 0 0 24px rgba(245,176,74,.35); }
+    .brand b { font-family: "Space Grotesk", sans-serif; font-size: 18px; letter-spacing: -.01em; }
+    .brand small { color: var(--dim); font-size: 12px; }
+    .top { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--dim); }
+    .top a { text-decoration: none; } .top a:hover { color: var(--ink); }
+    .top .gh { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; color: var(--ink); }
+
+    .hero { position: relative; padding: 48px 0 56px; text-align: center; }
+    .hero::before { content: ""; position: absolute; inset: -64px 0 0; pointer-events: none;
+      background: radial-gradient(600px 320px at 50% 8%, rgba(245,176,74,.22), transparent 70%), radial-gradient(500px 300px at 82% 40%, rgba(138,63,252,.12), transparent 70%); }
+    .kicker { position: relative; font-size: 15px; font-weight: 600; color: var(--sun); }
+    h1 { position: relative; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 76px); line-height: .98; letter-spacing: -.045em; margin: 14px auto 18px; max-width: 12ch; }
+    .lede { position: relative; color: var(--dim); font-size: 17px; max-width: 46ch; margin: 0 auto; }
+
+    .dockwrap { position: relative; margin: 28px auto 0; padding-top: var(--ph, 390px); display: flex; justify-content: center; }
+    .pop { position: absolute; top: 0; left: 0; width: 300px; text-align: left; background: var(--panel); border: 1px solid #3a3d42; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 60px -18px rgba(0,0,0,.8); transition: left .35s cubic-bezier(.3,.7,.3,1), opacity .2s; }
+    .pop::after { content: ""; position: absolute; left: var(--tip, 50%); bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: var(--panel);
+      border-right: 1px solid #3a3d42; border-bottom: 1px solid #3a3d42; transform: rotate(45deg); }
+    .pop.fade { opacity: 0; }
+    .pop .pic { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #1f2226; }
+    .pop .pic img, .pop .pic .ph { width: 100%; height: 100%; object-fit: cover; display: grid; }
+    .pop .tx { padding: 12px 14px 14px; }
+    .pop b { font-family: "Space Grotesk", sans-serif; font-size: 18px; }
+    .pop small { color: var(--sun); font-size: 12.5px; margin-left: 6px; }
+    .pop p { margin: 4px 0 10px; color: var(--dim); font-size: 13.5px; line-height: 1.45; }
+    .mini { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; margin-right: 6px; border-radius: 8px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .mini.main { background: var(--sun); color: #1a1206; border-color: var(--sun); }
+
+    .dock { display: flex; align-items: flex-end; gap: 14px; min-height: 96px; padding: 12px 16px 14px; max-width: 100%; overflow-x: auto; border: 1px solid #33363b; border-radius: 24px;
+      background: rgba(28,30,34,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 30px 80px -30px rgba(245,176,74,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+    .app { position: relative; flex: none; display: block; width: 68px; height: 68px; transform-origin: 50% 100%; transition: transform .22s cubic-bezier(.3,.7,.4,1.4); text-decoration: none; }
+    .app img, .app .ico { width: 100%; height: 100%; border-radius: 17px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+    .app::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 8px var(--sun); opacity: 0; transition: opacity .2s; }
+    .app.on::after { opacity: 1; }
+    .app.on { transform: translateY(-6px) scale(1.1); }
+    .app:hover { transform: translateY(-10px) scale(1.25); }
+    .app:has(+ .app:hover), .app:hover + .app { transform: translateY(-4px) scale(1.1); }
+    .ico { display: grid; place-items: center; background: #1c2a22; color: #d9a25a; font: 700 22px/1 Georgia, serif; }
+    .app .ico { font-size: 34px; }
+
+    section { padding: 72px 0; }
+    .sechead { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -.03em; line-height: 1; margin: 0; }
+    .sechead p { color: var(--dim); margin: 0; max-width: 36ch; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .25s; }
+    .card:hover { border-color: #3d4146; transform: translateY(-3px); }
+    .card:target { border-color: var(--sun); }
+    .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #1f2226; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+    .card:hover .shot img { transform: scale(1.03); }
+    .ph { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; font: 700 64px/1 "Space Grotesk", sans-serif; }
+    .url { position: absolute; left: 14px; top: 14px; max-width: calc(100% - 28px); font: 12px/1.4 var(--mono); background: rgba(16,17,19,.78); border: 1px solid rgba(255,255,255,.12);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .title { display: flex; align-items: center; gap: 12px; }
+    .title img, .title .ico { width: 40px; height: 40px; border-radius: 11px; flex: none; }
+    .title h3 { font-family: "Space Grotesk", sans-serif; font-size: 26px; letter-spacing: -.02em; margin: 0; line-height: 1; }
+    .tag { margin-left: auto; font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+    .body p { margin: 0; color: var(--dim); }
+    .facts { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+    .facts span { padding: 3px 9px; border-radius: 7px; background: #1f2226; color: #cfccc5; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 11px; font-weight: 600; font-size: 14.5px; text-decoration: none; border: 1px solid var(--line); }
+    .btn.main { background: var(--sun); color: #1a1206; border-color: var(--sun); box-shadow: 0 6px 24px rgba(245,176,74,.25); }
+    a.btn:hover { filter: brightness(1.08); border-color: #4a4e54; }
+    .btn.off { color: var(--dim); border-style: dashed; }
+    .btn svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+    .note { color: var(--dim); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+    .steps div { padding: 26px; border-right: 1px solid var(--line); }
+    .steps div:last-child { border-right: 0; }
+    .steps span { color: var(--sun); font: 14px/1.4 var(--mono); }
+    .steps b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 20px; margin: 10px 0 6px; }
+    .steps p { margin: 0; color: var(--dim); font-size: 15px; }
+
+    .about { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 36px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .about p { color: var(--dim); margin: 12px 0 0; max-width: 56ch; }
+
+    footer { border-top: 1px solid var(--line); padding: 36px 0 0; color: var(--dim); font-size: 14px; overflow: hidden; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    footer a { color: var(--dim); }
+    .wordmark { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -.05em; font-size: clamp(64px, 15vw, 200px); line-height: .8; text-align: center;
+      color: transparent; -webkit-text-stroke: 1px #2f3236; margin-top: 40px; white-space: nowrap; user-select: none; }
+
+    @media (max-width: 760px) {
+      .top a:not(.gh) { display: none; }
+      .brand small { display: none; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .steps { grid-template-columns: minmax(0, 1fr); }
+      .steps div { border-right: 0; border-bottom: 1px solid var(--line); } .steps div:last-child { border-bottom: 0; }
+      section { padding: 48px 0; }
+      .app { width: 54px; height: 54px; } .app img, .app .ico { border-radius: 14px; } .app .ico { font-size: 28px; }
+      .dock { gap: 12px; min-height: 82px; }
+      .pop { width: 100%; }
+      .about { padding: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::after { transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip" href="#quests">Skip to the projects</a>
   <header><div class="wrap">
-    <a class="brand" href="./"><b>SideQuest Labs</b><small>by gadots</small></a>
-    <nav><a href="#projects">Projects</a><a href="#how">How it's made</a><a href="#about">About</a></nav>
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>SideQuest Labs</b><small>by gadots</small></a>
+    <nav class="top" aria-label="Primary"><a href="#quests">Quests</a><a href="#how">How it's made</a><a href="#about">About</a><a class="gh" href="https://github.com/gadots">GitHub</a></nav>
   </div></header>
 
-  <main class="wrap">
-    <section class="hero">
-      <h1>Small things I build and use every day</h1>
-      <p>Each project has its own page and its own code. This is the way in to all of them.</p>
-    </section>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div class="kicker">An independent side-project lab</div>
+      <h1>Side quests, shipped.</h1>
+      <p class="lede">Small tools I build on the side, then use every day. Each one has its own page and its own code.</p>
+      <div class="dockwrap" id="dockwrap">
+        <div class="pop" id="pop" aria-live="polite"></div>
+        <nav class="dock" id="dock" aria-label="Projects"></nav>
+      </div>
+    </div></section>
 
-    <h2 id="projects">Projects</h2>
-    <div class="grid" id="list">
-      <noscript>
-        <p><a href="https://github.com/gadots/Screensun">Screensun</a>: sunlight through a window on your Mac desktop.</p>
-        <p><a href="https://yournextread.vercel.app">nextread</a>: tell it what you've read and get your next book.</p>
-      </noscript>
-    </div>
+    <section id="quests"><div class="wrap">
+      <div class="sechead"><h2>The quests</h2><p>Each does one job, lives on its own and links back here.</p></div>
+      <div class="grid" id="list">
+        <noscript>
+          <p><a href="https://github.com/gadots/Screensun">Screensun</a>: sunlight through a window on your Mac desktop.</p>
+          <p><a href="https://yournextread.vercel.app">nextread</a>: tell it what you've read and get your next book.</p>
+        </noscript>
+      </div>
+    </div></section>
 
-    <h2 id="how">One home, many projects</h2>
-    <div class="how">
-      <div><b>One central page</b>This one, in its own public repo. It rebuilds its project list once a day.</div>
-      <div><b>A page per project</b>Each repo publishes its own page, with its own look, and links back here.</div>
-      <div><b>Adding a project</b>The repo gets the hub topic and a small file with its name, one line and a picture.</div>
-    </div>
+    <section id="how"><div class="wrap">
+      <div class="sechead"><h2>One home, many projects</h2></div>
+      <div class="steps">
+        <div><span>01 · this page</span><b>One central hub</b><p>Lives in its own public repo and rebuilds the list once a day.</p></div>
+        <div><span>02 · its own repo</span><b>A page per project</b><p>Every project keeps its own stack, its own look and its own releases.</p></div>
+        <div><span>03 · gadots-hub</span><b>Joining the hub</b><p>A topic and a small project.json file. The list picks it up by itself.</p></div>
+      </div>
+    </div></section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p>I'm a product manager. I build these tools for myself and publish them in case they help someone else.</p>
-    </section>
+    <section id="about"><div class="wrap">
+      <div class="about">
+        <div><h2>The person behind the quests</h2><p>I'm a product manager. I build these tools for myself and publish them in case they help someone else.</p></div>
+        <a class="btn" href="https://github.com/gadots">Follow on GitHub</a>
+      </div>
+    </div></section>
   </main>
 
-  <footer><div class="wrap">
-    <span>SideQuest Labs · by gadots</span>
-    <a href="https://github.com/gadots">GitHub</a>
-  </div></footer>
+  <footer>
+    <div class="wrap"><span>SideQuest Labs · by gadots</span><span>Static site on GitHub Pages</span></div>
+    <div class="wordmark" aria-hidden="true">sidequest</div>
+  </footer>
 
   <script>
-  (() => {
-    const GH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  {
+    const GH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
+    // Everything below comes from projects.json, so it is escaped before it goes into HTML.
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const text = v => (v && typeof v === "object") ? v.en : v;
-    const safe = u => (typeof u === "string" && /^(https:\/\/|assets\/)[^"'()\s]+$/.test(u)) ? u : null;
-    const el = (tag, attrs = {}, ...kids) => {
-      const n = document.createElement(tag);
-      for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v);
-      for (const k of kids) if (k != null && k !== "") n.append(k);
-      return n;
-    };
-    const ghIcon = () => { const t = document.createElement("template"); t.innerHTML = GH; return t.content.firstChild; };
+    const safe = u => (typeof u === "string" && /^(https:\/\/|assets\/)[^"'()<>\s]+$/.test(u)) ? u : null;
+    const color = p => /^#[0-9a-f]{6}$/i.test(p.color || "") ? p.color : "#3a3d42";
+    const host = p => (safe(p.url) || safe(p.repo) || "").replace(/^https:\/\//, "").replace(/\/$/, "");
+    const icon = (p, size) => safe(p.icon)
+      ? `<img src="${safe(p.icon)}" alt="" width="${size}" height="${size}">`
+      : `<span class="ico" style="background:${color(p)};color:#fff">${esc(p.name.slice(0, 1))}</span>`;
+    const pic = (p, lazy) => safe(p.screenshot)
+      ? `<img src="${safe(p.screenshot)}" alt="${esc(p.name)} screenshot" width="1200" height="750"${lazy ? ' loading="lazy"' : ""}>`
+      : `<div class="ph" style="background:${color(p)}">${esc(p.name.slice(0, 1))}</div>`;
+    const facts = p => [p.release ? "v" + p.release : null, ...(Array.isArray(p.highlights) ? p.highlights : [])].filter(Boolean).slice(0, 4);
 
-    const card = p => {
-      const art = el("div", { class: "art" });
-      art.style.backgroundColor = /^#[0-9a-f]{6}$/i.test(p.color || "") ? p.color : "#6b625a";
-      if (safe(p.screenshot)) art.style.backgroundImage = `url("${safe(p.screenshot)}")`;
-      else if (safe(p.icon)) art.append(el("img", { src: safe(p.icon), alt: "", width: 84, height: 84 }));
-      else art.append(p.name);
-
+    const card = (p, i) => {
       const site = safe(p.url), repo = safe(p.repo);
-      const actions = el("div", { class: "actions" },
-        site ? el("a", { class: "btn main", href: site }, "Visit site") : null,
-        repo ? el("a", { class: site ? "btn" : "btn main", href: repo }, ghIcon(), "View on GitHub") : null,
-        repo ? null : el("span", { class: "note" }, "Code is private"),
-        site ? null : el("span", { class: "note" }, "Site coming soon"));
+      return `<article class="card" id="p-${i}">
+        <div class="shot">${pic(p, i > 1)}${host(p) ? `<span class="url">${esc(host(p))}</span>` : ""}</div>
+        <div class="body">
+          <div class="title">${icon(p, 40)}<h3>${esc(p.name)}</h3><span class="tag">${esc(text(p.category))}</span></div>
+          <p>${esc(text(p.tagline))}</p>
+          <div class="facts">${facts(p).map(f => `<span>${esc(f)}</span>`).join("")}${p.status === "coming-soon" ? "<span>Coming soon</span>" : ""}</div>
+          <div class="actions">
+            ${site ? `<a class="btn main" href="${site}">Visit site →</a>` : ""}
+            ${repo ? `<a class="btn${site ? "" : " main"}" href="${repo}">${GH} View on GitHub</a>` : `<span class="btn off">Code is private</span>`}
+            ${site ? "" : `<span class="btn off">Site coming soon</span>`}
+          </div>
+        </div>
+      </article>`;
+    };
 
-      return el("article", { class: "card" }, art,
-        el("div", { class: "body" },
-          el("span", { class: "cat" }, text(p.category)),
-          el("h3", {}, p.name,
-            p.release ? el("small", {}, `v${p.release}`) : null,
-            p.status === "coming-soon" ? el("span", { class: "badge" }, "Coming soon") : null),
-          el("p", {}, text(p.tagline)),
-          actions));
+    const startDock = projects => {
+      const wrap = document.getElementById("dockwrap"), dock = document.getElementById("dock"), pop = document.getElementById("pop");
+      dock.innerHTML = projects.map((p, i) => `<a class="app" href="#p-${i}" aria-label="${esc(p.name)}, ${esc(text(p.category))}">${icon(p, 68)}</a>`).join("");
+      const apps = [...dock.children];
+      let cur = 0, paused = false;
+      const place = i => {
+        const W = wrap.getBoundingClientRect(), A = apps[i].getBoundingClientRect(), w = pop.offsetWidth;
+        const cx = A.left + A.width / 2 - W.left, left = Math.max(0, Math.min(W.width - w, cx - w / 2));
+        pop.style.left = left + "px";
+        pop.style.setProperty("--tip", Math.max(18, Math.min(w - 18, cx - left)) + "px");
+      };
+      const fill = p => {
+        const site = safe(p.url), repo = safe(p.repo);
+        pop.innerHTML = `<div class="pic">${pic(p, false)}</div><div class="tx"><b>${esc(p.name)}</b><small>${esc(text(p.category))}</small><p>${esc(text(p.tagline))}</p>`
+          + (site ? `<a class="mini main" href="${site}">Visit site</a>` : "") + (repo ? `<a class="mini${site ? "" : " main"}" href="${repo}">GitHub</a>` : "") + "</div>";
+        wrap.style.setProperty("--ph", (pop.offsetHeight + 26) + "px");
+      };
+      const show = (i, instant) => {
+        cur = i;
+        apps.forEach((a, j) => a.classList.toggle("on", j === i));
+        place(i);
+        if (instant) { fill(projects[i]); return; }
+        pop.classList.add("fade");
+        setTimeout(() => { fill(projects[i]); pop.classList.remove("fade"); }, 160);
+      };
+      apps.forEach((a, i) => {
+        const pin = () => { paused = true; show(i); };
+        a.addEventListener("mouseenter", pin); a.addEventListener("focus", pin);
+        a.addEventListener("mouseleave", () => { paused = false; }); a.addEventListener("blur", () => { paused = false; });
+      });
+      pop.addEventListener("mouseenter", () => { paused = true; });
+      pop.addEventListener("mouseleave", () => { paused = false; });
+      show(0, true);
+      const ro = new ResizeObserver(() => place(cur)); ro.observe(wrap);
+      if (projects.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        setInterval(() => { if (!paused && !document.hidden) show((cur + 1) % projects.length); }, 3600);
     };
 
     const list = document.getElementById("list");
@@ -142,10 +263,11 @@
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(({ projects = [] }) => {
         const items = projects.filter(p => p && p.name).sort((a, b) => (b.featured === true) - (a.featured === true));
-        list.replaceChildren(...items.map(card));
+        list.innerHTML = items.map(card).join("");
+        if (items.length) startDock(items);
       })
-      .catch(() => list.replaceChildren(el("p", { class: "note" }, "The project list didn't load. Try again in a moment.")));
-  })();
+      .catch(() => { document.getElementById("dockwrap").hidden = true; list.innerHTML = '<p class="note">The project list didn\'t load. Try again in a moment.</p>'; });
+  }
   </script>
 </body>
 </html>
