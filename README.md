@@ -72,8 +72,8 @@ To add them to a page, paste this in the `<head>`:
 <style>
   /* Keeps their space and shows the plain links until the script runs (or when JavaScript is off). */
   sidequest-strip, sidequest-footer { display: block; background: #101113; }
-  sidequest-strip { min-height: 45px; }
-  sidequest-strip > a, sidequest-footer > a { display: block; padding: 12px 20px; color: #f1efe9; font-size: 14px; line-height: 21px; }
+  sidequest-strip { min-height: 49px; }
+  sidequest-strip > a, sidequest-footer > a { display: block; padding: 12px 20px; color: #f1efe9; font-size: 16px; line-height: 25px; }
 </style>
 ```
 
@@ -98,6 +98,6 @@ Options:
 | `--sq-max` CSS variable | Full width of the content column, padding included. Default `1120px` |
 | `--sq-pad` CSS variable | Space at each side of the column. Default `20px`; the safe areas of a phone are kept either way |
 
-Set the variables on the elements to line them up with the page's own column, like `sidequest-footer { --sq-pad: 24px; }`. The strip is not sticky and doesn't cover anything, so the page's own header stays as it is. The hub itself uses the footer, not the strip.
+Set the variables on the elements to line them up with the page's own column, like `sidequest-footer { --sq-pad: 24px; }`. Text is 16px or more (small labels 13 to 14px) and every link is at least 48px tall. The strip is not sticky and doesn't cover anything, so the page's own header stays as it is. The hub itself uses the footer, not the strip.
 
 Work is tracked on the Project hub board and in this repo's issues.

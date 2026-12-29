@@ -7,6 +7,8 @@
  *   <sidequest-footer project="Screensun"><a href="https://gadots.github.io/">More projects at SideQuest Labs</a></sidequest-footer>
  * The links inside are what shows without JavaScript. See the hub README for the details.
  *
+ * Text is 16px or more (labels 13-14px) and every link is at least 48px tall, so the pieces meet the bar of pages
+ * that set one, like Screensun's.
  * Both draw inside a shadow root, so the page's CSS doesn't reach them and theirs doesn't reach the page.
  * Text follows the page's <html lang> (English, or Spanish for "es"), also when the page changes it.
  * The footer lists the other projects from the hub's projects.json; if that doesn't load, it just leaves them out.
@@ -46,7 +48,7 @@
 
   const BASE = `
     :host { display: block; color-scheme: dark; --bg: #101113; --line: #2a2d31; --ink: #f1efe9; --dim: #a3a19b; --sun: #f5b04a;
-      font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
     * { box-sizing: border-box; min-width: 0; }
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; border-radius: 6px; }
@@ -70,13 +72,13 @@
     render() {
       const w = WORDS[langOf(this)];
       this.shadowRoot.innerHTML = `<style>${BASE}
-        :host { background: var(--bg); border-bottom: 1px solid var(--line); color: var(--dim); font-size: 13.5px; }
-        .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
-        a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; white-space: nowrap; }
+        :host { background: var(--bg); border-bottom: 1px solid var(--line); color: var(--dim); font-size: 15px; }
+        .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+        a { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; white-space: nowrap; }
         .home { overflow: hidden; } .all { flex: none; }
         .home .s { display: none; }
         .mark { width: 14px; height: 14px; box-shadow: 0 0 12px rgba(245,176,74,.35); }
-        small { font-size: 12px; opacity: .8; }
+        small { font-size: 13px; opacity: .8; }
         .all { color: var(--sun); font-weight: 600; }
         .all:hover { color: #ffc56e; } .home:hover b { color: #fff; }
         @media (max-width: 520px) { small, .home .l { display: none; } .home .s { display: inline; } }
@@ -108,22 +110,22 @@
         :host { background: var(--bg); border-top: 1px solid var(--line); color: var(--dim); }
         .in { padding-top: 28px; padding-bottom: max(28px, env(safe-area-inset-bottom)); display: grid; gap: 22px; }
         .row { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
-        .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; }
         .brand .mark { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 0 18px rgba(245,176,74,.3); }
-        .brand b { font: 700 17px/1 "SideQuest Grotesk", "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.01em; }
-        .brand small { font-size: 12.5px; }
-        .line { margin: 2px 0 0; font-size: 14px; }
-        nav { display: flex; gap: 4px 20px; flex-wrap: wrap; font-size: 14px; }
-        nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+        .brand b { font: 700 18px/1 "SideQuest Grotesk", "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.01em; }
+        .brand small { font-size: 14px; }
+        .line { margin: 2px 0 0; font-size: 16px; }
+        nav { display: flex; gap: 4px 22px; flex-wrap: wrap; font-size: 16px; }
+        nav a { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); }
         nav a:hover { color: var(--sun); }
         .more[hidden] { display: none; }
-        .more h2 { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+        .more h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
         .chips { display: flex; gap: 10px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
-        .chips a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 12px; background: #17191c; }
+        .chips a { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 7px 16px 7px 7px; border: 1px solid var(--line); border-radius: 12px; background: #17191c; }
         .chips a:hover { border-color: #4a4e54; }
-        .ico { width: 34px; height: 34px; border-radius: 9px; flex: none; display: grid; place-items: center; color: #fff; font: 700 16px/1 Georgia, serif; object-fit: cover; }
-        .chips b { display: block; font-size: 14px; line-height: 1.2; }
-        .chips small { display: block; font-size: 12px; line-height: 1.3; }
+        .ico { width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center; color: #fff; font: 700 19px/1 Georgia, serif; object-fit: cover; }
+        .chips b { display: block; font-size: 16px; line-height: 1.25; }
+        .chips small { display: block; font-size: 14px; line-height: 1.3; }
       </style>
       <div class="in">
         <div class="row">
@@ -143,7 +145,7 @@
         chips.innerHTML = others.map(p => {
           const href = httpsUrl(p.url) || httpsUrl(p.repo) || HUB + "#quests";
           const icon = asset(p.icon);
-          const pic = icon ? `<img class="ico" src="${esc(icon)}" alt="" width="34" height="34" loading="lazy">`
+          const pic = icon ? `<img class="ico" src="${esc(icon)}" alt="" width="40" height="40" loading="lazy">`
             : `<span class="ico" style="background:${color(p)}" aria-hidden="true">${esc(p.name.slice(0, 1))}</span>`;
           const sub = p.status === "coming-soon" ? w.soon : text(p.category, lang);
           return `<li><a href="${esc(href)}">${pic}<span><b>${esc(p.name)}</b><small>${esc(sub)}</small></span></a></li>`;
