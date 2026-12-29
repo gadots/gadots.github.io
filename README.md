@@ -8,7 +8,12 @@ Each project keeps its own page in its own repo. The hub is the way in to all of
 
 ## How the page works
 
-`index.html` is a static page with no build step. It reads `projects.json` and draws one card per project, all the same size, with a "Visit site" button when the project has a page and a "View on GitHub" button when its code is public. The page is in English; project files may still carry a Spanish `es` text, which the page doesn't show.
+`index.html` is a static page with no build step. It reads `projects.json` and draws two things from it:
+
+- **The dock** at the top: one icon per project. A small preview card (screenshot, one line, buttons) floats over the active icon and moves along the dock every few seconds; hovering or focusing an icon pins it.
+- **The cards** below: one card per project, all the same size, with its screenshot, highlights, a "Visit site" button when the project has a page and a "View on GitHub" button when its code is public.
+
+The page is in English; project files may still carry a Spanish `es` text, which the page doesn't show. Fonts (Space Grotesk and Inter, SIL Open Font License) are served from `assets/fonts/`, so the page loads nothing from other sites.
 
 `projects.json` is the list the page reads. For now it is written by hand; the list Action (#5) will rebuild it every day from:
 
@@ -32,10 +37,11 @@ Fields:
 | `tagline` | yes | One line on what it does. Same text format as `category` |
 | `status` | yes | `live` or `coming-soon` |
 | `url` | no | The project's own page, `https://` only. Can be outside GitHub |
-| `screenshot` | no | 16:9 picture, path or `https://` URL |
+| `screenshot` | no | 16:10 picture, about 1200×750, path or `https://` URL |
 | `icon` | no | Square picture, path or `https://` URL |
-| `color` | no | Card color when there's no screenshot, like `#2f5d50` |
-| `featured` | no | Shown first in the list. One project at a time |
+| `color` | no | Color for the icon and card when there's no icon or screenshot, like `#2f5d50` |
+| `highlights` | no | Up to three short facts shown as chips, like `"macOS 13+"` |
+| `featured` | no | Shown first in the dock and the list. One project at a time |
 
 Check files with:
 
