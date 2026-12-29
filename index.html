@@ -46,31 +46,68 @@
     h1 { position: relative; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 76px); line-height: .98; letter-spacing: -.045em; margin: 14px auto 18px; max-width: 12ch; }
     .lede { position: relative; color: var(--dim); font-size: 17px; max-width: 46ch; margin: 0 auto; }
 
-    .dockwrap { position: relative; margin: 28px auto 0; padding-top: var(--ph, 390px); display: flex; justify-content: center; }
-    .pop { position: absolute; top: 0; left: 0; width: 300px; text-align: left; background: var(--panel); border: 1px solid #3a3d42; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 24px 60px -18px rgba(0,0,0,.8); transition: left .35s cubic-bezier(.3,.7,.3,1), opacity .2s; }
-    .pop::after { content: ""; position: absolute; left: var(--tip, 50%); bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: var(--panel);
-      border-right: 1px solid #3a3d42; border-bottom: 1px solid #3a3d42; transform: rotate(45deg); }
-    .pop.fade { opacity: 0; }
-    .pop .pic { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #1f2226; }
-    .pop .pic img, .pop .pic .ph { width: 100%; height: 100%; object-fit: cover; display: grid; }
-    .pop .tx { padding: 12px 14px 14px; }
-    .pop b { font-family: "Space Grotesk", sans-serif; font-size: 18px; }
-    .pop small { color: var(--sun); font-size: 12.5px; margin-left: 6px; }
-    .pop p { margin: 4px 0 10px; color: var(--dim); font-size: 13.5px; line-height: 1.45; }
-    .mini { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; margin-right: 6px; border-radius: 8px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; text-decoration: none; }
+    /* Dock + preview. Every size here is fixed, so nothing on the page moves when the preview changes.
+       All motion uses transform and opacity only. */
+    @property --glow { syntax: "<color>"; inherits: true; initial-value: rgba(245,176,74,.45); }
+    .dockwrap { --pw: 320px; --icon: 68px; --gap: 14px; position: relative; margin: 28px auto 0; display: flex; flex-direction: column; align-items: center; gap: 22px;
+      transition: --glow .8s ease; }
+    .stage { position: relative; display: grid; width: min(var(--pw), 100%); text-align: left; }
+    .stage::before { content: ""; position: absolute; inset: 0; border-radius: 16px; background: var(--panel); border: 1px solid #3a3d42;
+      box-shadow: 0 24px 60px -18px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.2); }
+    .tip { position: absolute; left: 0; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: var(--panel); border-right: 1px solid #3a3d42; border-bottom: 1px solid #3a3d42;
+      transform: translateX(var(--tip, 160px)) rotate(45deg); transition: transform .45s cubic-bezier(.2,.8,.2,1); z-index: 1; }
+    .view { grid-area: 1 / 1; position: relative; display: grid; border-radius: 16px; overflow: hidden; }
+    .slide { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column;
+      opacity: 0; transform: translateX(calc(var(--from, 1) * 24px)); transition: opacity .2s ease, transform .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+    .slide.on { opacity: 1; transform: none; pointer-events: auto; z-index: 1; transition-duration: .35s, .5s; }
+    .slide.out { transform: translateX(calc(var(--to, -1) * 24px)); }
+    .pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #1f2226; }
+    .pic img, .pic .ph { width: 100%; height: 100%; object-fit: cover; display: grid; transform-origin: 60% 40%; }
+    .slide.on .pic img { animation: drift 9s ease-out both; }
+    @keyframes drift { from { transform: scale(1.001); } to { transform: scale(1.07) translate(-1%, 1%); } }
+    .pic::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
+      transform: translateX(-110%); }
+    .slide.on .pic::after { animation: sheen 1.2s .15s ease-out both; }
+    @keyframes sheen { to { transform: translateX(110%); } }
+    .tx { height: 158px; padding: 13px 14px 14px; display: flex; flex-direction: column; }
+    .tx b { font-family: "Space Grotesk", sans-serif; font-size: 18px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx small { color: var(--sun); font-size: 12.5px; margin-left: 6px; font-family: Inter, sans-serif; font-weight: 400; }
+    .tx p { margin: 4px 0 0; color: var(--dim); font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+    .tx .row { margin-top: auto; display: flex; gap: 6px; }
+    .slide.on .tx > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+    .slide.on .tx > :nth-child(2) { animation-delay: .06s; } .slide.on .tx > :nth-child(3) { animation-delay: .12s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+    .mini { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; text-decoration: none; transition: filter .2s, border-color .2s; }
+    .mini:hover { filter: brightness(1.1); border-color: #4a4e54; }
     .mini.main { background: var(--sun); color: #1a1206; border-color: var(--sun); }
+    .bar { position: absolute; left: 14px; right: 14px; top: 0; height: 2px; z-index: 2; overflow: hidden; border-radius: 2px; pointer-events: none; }
+    .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--sun), var(--sun2)); transform-origin: 0 50%; transform: scaleX(0); }
+    .stage.play .bar i { animation: fill var(--dwell, 4.2s) linear forwards; }
+    .stage.hold .bar i { animation-play-state: paused; }
+    @keyframes fill { to { transform: scaleX(1); } }
+    .skel { grid-area: 1 / 1; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
+    .skel .pic { background: linear-gradient(100deg, #1c1e22 30%, #23262b 50%, #1c1e22 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+    @keyframes shimmer { to { background-position: -150% 0; } }
 
-    .dock { display: flex; align-items: flex-end; gap: 14px; min-height: 100px; padding: 18px 16px 14px; max-width: 100%; overflow-x: auto; border: 1px solid #33363b; border-radius: 24px;
-      background: rgba(28,30,34,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 30px 80px -30px rgba(245,176,74,.45), inset 0 1px 0 rgba(255,255,255,.06); }
-    .app { position: relative; flex: none; display: block; width: 68px; height: 68px; transform-origin: 50% 100%; transition: transform .22s cubic-bezier(.3,.7,.4,1.4); text-decoration: none; }
-    .app img, .app .ico { width: 100%; height: 100%; border-radius: 17px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
-    .app::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 8px var(--sun); opacity: 0; transition: opacity .2s; }
-    .app.on::after { opacity: 1; }
-    .app.on { transform: translateY(-6px) scale(1.1); }
-    .app:hover { transform: translateY(-6px) scale(1.15); }
-    .app:has(+ .app:hover), .app:hover + .app { transform: translateY(-4px) scale(1.1); }
+    .dock { position: relative; display: flex; align-items: center; gap: var(--gap); height: calc(var(--icon) + 32px); padding: 0 16px; max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+      border: 1px solid #33363b; border-radius: 24px; background: rgba(28,30,34,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 30px 80px -30px var(--glow), inset 0 1px 0 rgba(255,255,255,.06); transition: box-shadow .8s ease; }
+    .dock:empty { visibility: hidden; width: calc(var(--icon) * 3 + 60px); }
+    .app { position: relative; flex: none; display: block; width: var(--icon); height: var(--icon); padding: 0; border: 0; background: none; cursor: pointer; color: inherit; border-radius: 17px;
+      transition: transform .3s cubic-bezier(.2,.8,.2,1); animation: pop-in .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--n, 0) * 70ms); }
+    @keyframes pop-in { from { opacity: 0; transform: translateY(14px); } }
+    .app img, .app .ico { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: inherit; box-shadow: 0 8px 20px rgba(0,0,0,.4); transition: box-shadow .3s, filter .3s; }
+    .app::before { content: ""; position: absolute; inset: -5px; border-radius: 21px; border: 1.5px solid var(--sun); opacity: 0; transform: scale(.9);
+      box-shadow: 0 0 18px rgba(245,176,74,.35); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+    .app::after { content: ""; position: absolute; left: 50%; bottom: -11px; width: 14px; height: 3px; margin-left: -7px; border-radius: 3px; background: var(--sun); box-shadow: 0 0 8px var(--sun);
+      opacity: 0; transform: scaleX(.3); transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+    .app:hover { transform: translateY(-4px); }
+    .app:hover img, .app:hover .ico { filter: brightness(1.08); box-shadow: 0 12px 24px rgba(0,0,0,.5); }
+    .app:active { transform: translateY(-1px); transition-duration: .08s; }
+    .app.on { transform: translateY(-4px); }
+    .app.on::before { opacity: 1; transform: none; animation: halo 2.6s ease-in-out .4s infinite; }
+    .app.on::after { opacity: 1; transform: none; }
+    @keyframes halo { 50% { opacity: .45; } }
     .ico { display: grid; place-items: center; background: #1c2a22; color: #d9a25a; font: 700 22px/1 Georgia, serif; }
     .app .ico { font-size: 34px; }
 
@@ -128,15 +165,15 @@
       .steps { grid-template-columns: minmax(0, 1fr); }
       .steps div { border-right: 0; border-bottom: 1px solid var(--line); } .steps div:last-child { border-bottom: 0; }
       section { padding: 48px 0; }
-      .app { width: 54px; height: 54px; } .app img, .app .ico { border-radius: 14px; } .app .ico { font-size: 28px; }
-      .dock { gap: 12px; min-height: 82px; }
-      .pop { width: 100%; }
+      .dockwrap { --pw: 340px; --icon: 54px; --gap: 12px; }
+      .tx { height: 176px; } .tx p { -webkit-line-clamp: 4; line-clamp: 4; }
+      .app { border-radius: 14px; } .app::before { border-radius: 18px; } .app .ico { font-size: 28px; }
       .about { padding: 26px; }
       sidequest-footer { min-height: 211px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::after { transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -153,8 +190,8 @@
       <h1>Side quests, shipped.</h1>
       <p class="lede">Small tools I build on the side, then use every day. Each one has its own page and its own code.</p>
       <div class="dockwrap" id="dockwrap">
-        <div class="pop" id="pop" aria-live="polite"></div>
-        <nav class="dock" id="dock" aria-label="Projects"></nav>
+        <div class="stage" id="pop"><div class="skel" aria-hidden="true"><div class="pic"></div><div class="tx"></div></div></div>
+        <div class="dock" id="dock" role="tablist" aria-label="Projects"></div>
       </div>
     </div></section>
 
@@ -225,47 +262,62 @@
     };
 
     const startDock = projects => {
-      const wrap = document.getElementById("dockwrap"), dock = document.getElementById("dock"), pop = document.getElementById("pop");
-      dock.innerHTML = projects.map((p, i) => `<a class="app" href="#p-${i}" aria-label="${esc(p.name)}, ${esc(text(p.category))}">${icon(p, 68)}</a>`).join("");
-      const apps = [...dock.children];
-      let cur = 0, paused = false;
-      const place = i => {
-        const W = wrap.getBoundingClientRect(), A = apps[i].getBoundingClientRect(), w = pop.offsetWidth;
-        const cx = A.left + A.width / 2 - W.left, left = Math.max(0, Math.min(W.width - w, cx - w / 2));
-        pop.style.left = left + "px";
-        pop.style.setProperty("--tip", Math.max(18, Math.min(w - 18, cx - left)) + "px");
-      };
-      const fill = p => {
+      const wrap = document.getElementById("dockwrap"), dock = document.getElementById("dock"), stage = document.getElementById("pop");
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+      const slide = (p, i) => {
         const site = safe(p.url), repo = safe(p.repo);
-        pop.innerHTML = `<div class="pic">${pic(p, false)}</div><div class="tx"><b>${esc(p.name)}</b><small>${esc(text(p.category))}</small><p>${esc(text(p.tagline))}</p>`
-          + (site ? `<a class="mini main" href="${site}">Visit site</a>` : "") + (repo ? `<a class="mini${site ? "" : " main"}" href="${repo}">GitHub</a>` : "") + "</div>";
-        wrap.style.setProperty("--ph", (pop.offsetHeight + 26) + "px");
+        return `<article class="slide" id="pv-${i}" role="tabpanel" aria-labelledby="tab-${i}" inert>`
+          + `<div class="pic">${pic(p, false)}</div><div class="tx"><b>${esc(p.name)}<small>${esc(text(p.category))}</small></b><p>${esc(text(p.tagline))}</p><div class="row">`
+          + (site ? `<a class="mini main" href="${site}">Visit site</a>` : "") + (repo ? `<a class="mini${site ? "" : " main"}" href="${repo}">GitHub</a>` : "")
+          + `</div></div></article>`;
       };
-      const show = (i, instant) => {
-        cur = i;
-        apps.forEach((a, j) => a.classList.toggle("on", j === i));
-        place(i);
-        if (instant) { fill(projects[i]); return; }
-        pop.classList.add("fade");
-        setTimeout(() => { fill(projects[i]); pop.classList.remove("fade"); }, 160);
+      // Every preview is built once and stacked in the same grid cell, so the box keeps one size and a switch is only a crossfade.
+      stage.innerHTML = '<div class="view">' + projects.map(slide).join("") + '</div><span class="bar" aria-hidden="true"><i></i></span><span class="tip" aria-hidden="true"></span>';
+      dock.innerHTML = projects.map((p, i) => `<button class="app" type="button" role="tab" id="tab-${i}" aria-controls="pv-${i}" aria-selected="false" tabindex="-1" style="--n:${i}" aria-label="${esc(p.name)}, ${esc(text(p.category))}">${icon(p, 68)}</button>`).join("");
+      const apps = [...dock.children], slides = [...stage.querySelectorAll(".slide")], bar = stage.querySelector(".bar i");
+      let cur = -1, hovering = false, holdTimer = 0;
+      const aim = () => {
+        const S = stage.getBoundingClientRect(), A = apps[cur].getBoundingClientRect();
+        stage.style.setProperty("--tip", Math.max(22, Math.min(S.width - 22, A.left + A.width / 2 - S.left)) + "px");
       };
+      const restartBar = () => { stage.classList.remove("play"); void bar.offsetWidth; if (projects.length > 1 && !still.matches) stage.classList.add("play"); };
+      const show = i => {
+        if (i === cur) return;
+        const dir = cur < 0 ? 0 : (i > cur ? 1 : -1);
+        slides.forEach((s, j) => {
+          const on = j === i, was = j === cur;
+          s.style.setProperty("--from", dir); s.style.setProperty("--to", -dir);
+          s.classList.toggle("on", on); s.classList.toggle("out", was);
+          s.inert = !on;
+        });
+        apps.forEach((a, j) => { a.classList.toggle("on", j === i); a.setAttribute("aria-selected", j === i); a.tabIndex = j === i ? 0 : -1; });
+        wrap.style.setProperty("--glow", hexToGlow(color(projects[i])));
+        cur = i; aim(); restartBar();
+      };
+      const hexToGlow = h => { const n = parseInt(h.slice(1), 16); const mix = c => Math.round(c * .45 + 245 * .55);
+        return `rgba(${mix(n >> 16 & 255)},${mix(n >> 8 & 255)},${mix(n & 255)},.5)`; };
+      const hold = ms => { stage.classList.add("hold"); clearTimeout(holdTimer); if (ms) holdTimer = setTimeout(() => { if (!hovering) stage.classList.remove("hold"); }, ms); };
+      const release = () => { hovering = false; clearTimeout(holdTimer); stage.classList.remove("hold"); };
       apps.forEach((a, i) => {
-        const pin = () => { paused = true; show(i); };
-        a.addEventListener("mouseenter", pin); a.addEventListener("focus", pin);
-        a.addEventListener("mouseleave", () => { paused = false; }); a.addEventListener("blur", () => { paused = false; });
+        a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; hold(); show(i); } });
+        a.addEventListener("click", () => { show(i); hold(hovering ? 0 : 10000); });
+        a.addEventListener("focus", () => { show(i); hold(); });
+        a.addEventListener("blur", () => { if (!hovering) hold(10000); });
       });
-      pop.addEventListener("mouseenter", () => { paused = true; });
-      pop.addEventListener("mouseleave", () => { paused = false; });
-      show(0, true);
-      const ro = new ResizeObserver(() => {
-        pop.style.transition = "none";
-        place(cur);
-        wrap.style.setProperty("--ph", (pop.offsetHeight + 26) + "px");
-        pop.offsetWidth; pop.style.transition = "";
+      dock.addEventListener("keydown", e => {
+        const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        const to = k ? (cur + k + apps.length) % apps.length : e.key === "Home" ? 0 : e.key === "End" ? apps.length - 1 : -1;
+        if (to >= 0) { e.preventDefault(); apps[to].focus(); }
       });
-      ro.observe(wrap);
-      if (projects.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-        setInterval(() => { if (!paused && !document.hidden) show((cur + 1) % projects.length); }, 3600);
+      [dock, stage].forEach(el => {
+        el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; hold(); } });
+        el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") release(); });
+      });
+      bar.addEventListener("animationend", () => { if (!document.hidden) show((cur + 1) % projects.length); else restartBar(); });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && stage.classList.contains("play")) restartBar(); });
+      still.addEventListener?.("change", restartBar);
+      show(0);
+      new ResizeObserver(() => { const t = stage.querySelector(".tip"); t.style.transition = "none"; aim(); void t.offsetWidth; t.style.transition = ""; }).observe(wrap);
     };
 
     const list = document.getElementById("list");
