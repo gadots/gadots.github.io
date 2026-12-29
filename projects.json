@@ -44,6 +44,27 @@
         "No sign-up",
         "AI picks"
       ]
+    },
+    {
+      "name": "Quill",
+      "category": {
+        "en": "Mac app",
+        "es": "App para Mac"
+      },
+      "tagline": {
+        "en": "Records your calls from the menu bar and writes a transcript on your Mac, with \"me\" and \"them\" on every line.",
+        "es": "Graba tus llamadas desde la barra de menú y escribe la transcripción en tu Mac, con \"yo\" y \"ellos\" en cada línea."
+      },
+      "status": "coming-soon",
+      "icon": "assets/projects/quill-icon.webp",
+      "color": "#2b3768",
+      "repo": "https://github.com/gadots/quill",
+      "screenshot": "assets/projects/quill.webp",
+      "highlights": [
+        "macOS 15+",
+        "On-device",
+        "Open source"
+      ]
     }
   ]
 }

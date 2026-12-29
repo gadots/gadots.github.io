@@ -28,6 +28,8 @@ The Action adds `repo` and `release` from the GitHub API, so those don't go in t
 2. Add `.github/project.json`, following `schema/project.schema.json`. See `examples/screensun.project.json`.
 3. For a product with a private repo, add an entry to `projects.manual.json` instead.
 
+Until the list Action (#5) runs, the page only reads `projects.json`, so a new project also gets its entry added there by hand (Quill was added this way).
+
 Fields:
 
 | Field | Required | Notes |
