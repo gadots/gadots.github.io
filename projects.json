@@ -52,8 +52,8 @@
         "es": "App para Mac"
       },
       "tagline": {
-        "en": "Records your calls from the menu bar and writes a transcript on your Mac, with \"me\" and \"them\" on every line.",
-        "es": "Graba tus llamadas desde la barra de menú y escribe la transcripción en tu Mac, con \"yo\" y \"ellos\" en cada línea."
+        "en": "Your meetings never leave your Mac. Records and transcribes on your own machine: no cloud, no bots, nothing shared.",
+        "es": "Tus reuniones nunca salen de tu Mac. Graba y transcribe en tu propia máquina: sin nube, sin bots, sin compartir nada."
       },
       "status": "coming-soon",
       "icon": "assets/projects/quill-icon.webp",
@@ -61,8 +61,8 @@
       "repo": "https://github.com/gadots/quill",
       "screenshot": "assets/projects/quill.webp",
       "highlights": [
-        "macOS 15+",
-        "On-device",
+        "Self-hosted",
+        "No cloud",
         "Open source"
       ]
     }
