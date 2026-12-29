@@ -15,20 +15,22 @@ Each project keeps its own page in its own repo. The hub is the way in to all of
 
 The page is in English; project files may still carry a Spanish `es` text, which the page doesn't show. Fonts (Space Grotesk and Inter, SIL Open Font License) are served from `assets/fonts/`, so the page loads nothing from other sites.
 
-`projects.json` is the list the page reads. For now it is written by hand; the list Action (#5) will rebuild it every day from:
+`projects.json` is the list the page reads. Nobody writes it by hand: the **Build the hub** Action (`.github/workflows/hub.yml`, `scripts/build.py`) builds it and deploys the site to GitHub Pages every day, on every push to `main`, when run by hand from the Actions tab, and on a `project-updated` repository dispatch. It reads:
 
-- public repos with the `gadots-hub` topic and a `.github/project.json` file, and
-- `projects.manual.json` in this repo, for products whose code is private (like nextread).
+- public `gadots` repos with the `gadots-hub` topic and a `.github/project.json` file, and
+- `projects.manual.json` in this repo, for products whose code is private (like nextread). If a repo with the topic has the same name as a manual entry, the repo wins.
 
-The Action adds `repo` and `release` from the GitHub API, so those don't go in the project files.
+For repo projects the Action adds `repo`, `release` (latest release, without the leading `v`) and `stars` from the GitHub API, and copies the `icon` and `screenshot` pictures from the project repo into `assets/projects/<name>/`. Projects are listed featured first, then live, then coming soon, then by name.
+
+If any file is wrong (bad JSON, a schema error, a missing picture, two featured projects), the run fails with a message saying which file and field, nothing is deployed, and the last good site stays live. Removing the topic from a repo removes the project at the next run.
 
 ## Adding a project
 
-1. Add the `gadots-hub` topic to the repo.
-2. Add `.github/project.json`, following `schema/project.schema.json`. See `examples/screensun.project.json`.
-3. For a product with a private repo, add an entry to `projects.manual.json` instead.
+1. Add `.github/project.json` to the repo, following `schema/project.schema.json`. See `examples/screensun.project.json`. Picture paths are paths in that repo.
+2. Add the `gadots-hub` topic to the repo (repo page > About > gear icon > Topics).
+3. Run **Build the hub** from the Actions tab, or wait for the daily run.
 
-Until the list Action (#5) runs, the page only reads `projects.json`, so a new project also gets its entry added there by hand (Quill was added this way).
+For a product with a private repo, add an entry to `projects.manual.json` instead. Its picture paths point at `assets/` in this repo.
 
 Fields:
 
@@ -49,7 +51,9 @@ Check files with:
 
 ```
 pip install jsonschema
-python3 scripts/validate.py
+python3 scripts/validate.py path/to/project.json
 ```
+
+Build the site locally (needs the `gh` CLI, signed in) with `python3 scripts/build.py --out _site`, then serve `_site/`. `--include owner/repo@branch` adds a repo that doesn't have the topic yet, read from a branch, to try a `project.json` before it is merged.
 
 Work is tracked on the Project hub board and in this repo's issues.

@@ -6,14 +6,15 @@
     "es": "App para Mac"
   },
   "tagline": {
-    "en": "Sunlight through a window on your Mac desktop, following the real sun in your city.",
-    "es": "La luz del sol entrando por una ventana en el fondo de tu Mac, siguiendo al sol real de tu ciudad."
+    "en": "A live wallpaper for Mac: sunlight from your window, following the real sun where you are.",
+    "es": "Un fondo de pantalla vivo para Mac: la luz de tu ventana, siguiendo al sol real de donde estás."
   },
   "status": "live",
-  "icon": "mac/Screensun/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png",
+  "url": "https://gadots.github.io/Screensun/",
+  "icon": ".github/hub/icon.webp",
   "color": "#6b4a3a",
   "featured": true,
-  "screenshot": "docs/hub-screenshot.webp",
+  "screenshot": ".github/hub/screenshot.webp",
   "highlights": [
     "macOS 13+",
     "Free",
