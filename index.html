@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="shared/sidequest.js" defer></script>
   <style>
     @font-face { font-family: "Space Grotesk"; src: url(assets/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
     @font-face { font-family: "Inter"; src: url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -114,8 +115,9 @@
     .about { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 36px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
     .about p { color: var(--dim); margin: 12px 0 0; max-width: 56ch; }
 
-    footer { border-top: 1px solid var(--line); padding: 36px 0 0; color: var(--dim); font-size: 14px; overflow: hidden; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer { color: var(--dim); font-size: 14px; overflow: hidden; }
+    sidequest-footer { display: block; min-height: 140px; border-top: 1px solid var(--line); --sq-pad: 24px; }
+    sidequest-footer .wrap { padding: 36px 24px 0; }
     .wordmark { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -.05em; font-size: clamp(64px, 15vw, 200px); line-height: .8; text-align: center;
       color: transparent; -webkit-text-stroke: 1px #2f3236; margin-top: 40px; white-space: nowrap; user-select: none; }
 
@@ -130,6 +132,7 @@
       .dock { gap: 12px; min-height: 82px; }
       .pop { width: 100%; }
       .about { padding: 26px; }
+      sidequest-footer { min-height: 211px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -183,7 +186,7 @@
   </main>
 
   <footer>
-    <div class="wrap"><span>SideQuest Labs · by gadots</span><span>Static site on GitHub Pages</span></div>
+    <sidequest-footer projects="none"><div class="wrap"><a href="https://gadots.github.io/">SideQuest Labs · by gadots</a></div></sidequest-footer>
     <div class="wordmark" aria-hidden="true">sidequest</div>
   </footer>
 
