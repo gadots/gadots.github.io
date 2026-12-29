@@ -56,4 +56,48 @@ python3 scripts/validate.py path/to/project.json
 
 Build the site locally (needs the `gh` CLI, signed in) with `python3 scripts/build.py --out _site`, then serve `_site/`. `--include owner/repo@branch` adds a repo that doesn't have the topic yet, read from a branch, to try a `project.json` before it is merged.
 
+## Shared strip and footer for project pages
+
+Every project page carries the same two SideQuest Labs pieces, so a visitor can always find the way back here:
+
+- **The strip**: a thin dark bar at the very top, "A SideQuest Labs project · by gadots" on the left and "All projects →" on the right, both linking to the hub.
+- **The footer**: a dark band at the very bottom with the SideQuest Labs name, one line about the lab, links to all projects and GitHub, and "More side quests": chips for up to four other projects from `projects.json`, each linking to its page (or its repo, when it has no page yet).
+
+Both are drawn by `shared/sidequest.js`, served from the hub at `https://gadots.github.io/shared/sidequest.js`. A change to that file reaches every page at the next hub deploy, with no change in the project repos. Each piece draws inside its own shadow root, so the page's CSS doesn't reach it and its CSS doesn't reach the page. The text follows the page's `<html lang>`: Spanish when it starts with `es`, English otherwise, and it switches when the page changes `lang` (as Screensun's ES/EN buttons do). If `projects.json` doesn't load, the footer leaves the chips out.
+
+To add them to a page, paste this in the `<head>`:
+
+```html
+<script src="https://gadots.github.io/shared/sidequest.js" defer></script>
+<style>
+  /* Keeps their space and shows the plain links until the script runs (or when JavaScript is off). */
+  sidequest-strip, sidequest-footer { display: block; background: #101113; }
+  sidequest-strip { min-height: 45px; }
+  sidequest-strip > a, sidequest-footer > a { display: block; padding: 12px 20px; color: #f1efe9; font-size: 14px; line-height: 21px; }
+</style>
+```
+
+then this as the first thing in `<body>`:
+
+```html
+<sidequest-strip><a href="https://gadots.github.io/">A SideQuest Labs project</a></sidequest-strip>
+```
+
+and this as the last thing before the page's scripts, after the page's own footer:
+
+```html
+<sidequest-footer project="Screensun"><a href="https://gadots.github.io/">More projects at SideQuest Labs</a></sidequest-footer>
+```
+
+Options:
+
+| Where | What it does |
+| --- | --- |
+| `project="Name"` on the footer | Leaves that project out of "More side quests". Use the project's `name` from its `project.json` |
+| `projects="none"` on the footer | No "More side quests" chips (the hub uses this, since it lists every project already) |
+| `--sq-max` CSS variable | Full width of the content column, padding included. Default `1120px` |
+| `--sq-pad` CSS variable | Space at each side of the column. Default `20px`; the safe areas of a phone are kept either way |
+
+Set the variables on the elements to line them up with the page's own column, like `sidequest-footer { --sq-pad: 24px; }`. The strip is not sticky and doesn't cover anything, so the page's own header stays as it is. The hub itself uses the footer, not the strip.
+
 Work is tracked on the Project hub board and in this repo's issues.
