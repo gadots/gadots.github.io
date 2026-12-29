@@ -6,6 +6,7 @@
   <title>SideQuest Labs · by gadots</title>
   <meta name="description" content="SideQuest Labs: small side projects by gadots, each with its own page and its own code.">
   <meta name="theme-color" content="#101113">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="SideQuest Labs · by gadots">
   <meta property="og:description" content="Side quests, shipped. Small tools I build on the side, then use every day.">
   <meta property="og:url" content="https://gadots.github.io/">
@@ -253,7 +254,13 @@
       pop.addEventListener("mouseenter", () => { paused = true; });
       pop.addEventListener("mouseleave", () => { paused = false; });
       show(0, true);
-      const ro = new ResizeObserver(() => place(cur)); ro.observe(wrap);
+      const ro = new ResizeObserver(() => {
+        pop.style.transition = "none";
+        place(cur);
+        wrap.style.setProperty("--ph", (pop.offsetHeight + 26) + "px");
+        pop.offsetWidth; pop.style.transition = "";
+      });
+      ro.observe(wrap);
       if (projects.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
         setInterval(() => { if (!paused && !document.hidden) show((cur + 1) % projects.length); }, 3600);
     };
