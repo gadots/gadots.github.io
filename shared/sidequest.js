@@ -22,9 +22,9 @@
 
   const WORDS = {
     en: { project: "A <b>SideQuest Labs</b> project", short: "<b>SideQuest Labs</b>", by: "by gadots", all: "All projects", more: "More side quests",
-      line: "Small tools built on the side, then used every day.", github: "GitHub", nav: "SideQuest Labs", soon: "Coming soon" },
+      line: "One lab, many side quests.", github: "GitHub", nav: "SideQuest Labs", soon: "Coming soon" },
     es: { project: "Un proyecto de <b>SideQuest Labs</b>", short: "<b>SideQuest Labs</b>", by: "por gadots", all: "Todos los proyectos", more: "Más proyectos",
-      line: "Herramientas chicas, hechas de costado y usadas todos los días.", github: "GitHub", nav: "SideQuest Labs", soon: "Muy pronto" },
+      line: "Un lab, muchas side quests.", github: "GitHub", nav: "SideQuest Labs", soon: "Muy pronto" },
   };
   const langOf = el => {
     const l = ((el.closest("[lang]") || document.documentElement).getAttribute("lang") || "").toLowerCase();
