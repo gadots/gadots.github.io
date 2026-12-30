@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.remove("nojs")</script>
   <script src="shared/sidequest.js" defer></script>
   <style>
     @font-face { font-family: "Space Grotesk"; src: url(assets/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
@@ -48,9 +49,9 @@
 
     /* Dock + preview. Every size here is fixed, so nothing on the page moves when the preview changes.
        All motion uses transform and opacity only. */
-    @property --glow { syntax: "<color>"; inherits: true; initial-value: rgba(245,176,74,.45); }
-    .dockwrap { --pw: 320px; --icon: 68px; --gap: 14px; position: relative; margin: 28px auto 0; display: flex; flex-direction: column; align-items: center; gap: 22px;
-      transition: --glow .8s ease; }
+    .dockwrap { --pw: 320px; --icon: 68px; --gap: 14px; position: relative; margin: 28px auto 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    /* Without JavaScript, or when the list fails to load, the preview and dock are left out. */
+    .dockwrap[hidden], .nojs .dockwrap { display: none; }
     .stage { position: relative; display: grid; width: min(var(--pw), 100%); text-align: left; }
     .stage::before { content: ""; position: absolute; inset: 0; border-radius: 16px; background: var(--panel); border: 1px solid #3a3d42;
       box-shadow: 0 24px 60px -18px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.2); }
@@ -84,6 +85,11 @@
     .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--sun), var(--sun2)); transform-origin: 0 50%; transform: scaleX(0); }
     .stage.play .bar i { animation: fill var(--dwell, 4.2s) linear forwards; }
     .stage.hold .bar i { animation-play-state: paused; }
+    .pp { position: absolute; right: 8px; bottom: 9px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px;
+      background: none; color: var(--dim); cursor: pointer; }
+    .pp:hover { color: var(--ink); background: rgba(255,255,255,.06); }
+    .pp svg { width: 18px; height: 18px; fill: currentColor; }
+    .pp[hidden] { display: none; }
     @keyframes fill { to { transform: scaleX(1); } }
     .skel { grid-area: 1 / 1; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
     .skel .pic { background: linear-gradient(100deg, #1c1e22 30%, #23262b 50%, #1c1e22 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
@@ -91,7 +97,12 @@
 
     .dock { position: relative; display: flex; align-items: center; gap: var(--gap); height: calc(var(--icon) + 32px); padding: 0 16px; max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
       border: 1px solid #33363b; border-radius: 24px; background: rgba(28,30,34,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 30px 80px -30px var(--glow), inset 0 1px 0 rgba(255,255,255,.06); transition: box-shadow .8s ease; }
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+    /* The glow under the dock takes the active project's color. Two layers crossfade by opacity only,
+       because animating the shadow itself repaints the blurred dock on every frame (slow on phones). */
+    .dockbox { position: relative; max-width: 100%; }
+    .glow { position: absolute; inset: 0; border-radius: 24px; box-shadow: 0 30px 80px -30px var(--c, rgba(245,176,74,.45)); opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+    .glow.on { opacity: 1; }
     .dock:empty { visibility: hidden; width: calc(var(--icon) * 3 + 60px); }
     .app { position: relative; flex: none; display: block; width: var(--icon); height: var(--icon); padding: 0; border: 0; background: none; cursor: pointer; color: inherit; border-radius: 17px;
       transition: transform .3s cubic-bezier(.2,.8,.2,1); animation: pop-in .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--n, 0) * 70ms); }
@@ -141,6 +152,8 @@
     .btn.off { color: var(--dim); border-style: dashed; }
     .btn svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
     .note { color: var(--dim); }
+    .note p { margin: 0 0 14px; }
+    button.btn { background: none; color: var(--ink); font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; }
 
     .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
     .steps div { padding: 26px; border-right: 1px solid var(--line); }
@@ -191,7 +204,7 @@
       <p class="lede">Small tools I build on the side, then use every day. Each one has its own page and its own code.</p>
       <div class="dockwrap" id="dockwrap">
         <div class="stage" id="pop"><div class="skel" aria-hidden="true"><div class="pic"></div><div class="tx"></div></div></div>
-        <div class="dock" id="dock" role="tablist" aria-label="Projects"></div>
+        <div class="dockbox"><span class="glow on" aria-hidden="true"></span><span class="glow" aria-hidden="true"></span><div class="dock" id="dock" role="tablist" aria-label="Projects"></div></div>
       </div>
     </div></section>
 
@@ -199,8 +212,11 @@
       <div class="sechead"><h2>The quests</h2><p>Each does one job, lives on its own and links back here.</p></div>
       <div class="grid" id="list">
         <noscript>
-          <p><a href="https://github.com/gadots/Screensun">Screensun</a>: sunlight through a window on your Mac desktop.</p>
-          <p><a href="https://yournextread.vercel.app">nextread</a>: tell it what you've read and get your next book.</p>
+          <!-- noscript-list: the Build the hub Action writes the full list here from projects.json -->
+          <p><a href="https://gadots.github.io/Screensun/">Screensun</a>: A live wallpaper for Mac: sunlight from your window, following the real sun where you are.</p>
+          <p><a href="https://yournextread.vercel.app">nextread</a>: Tell it what you&#x27;ve read and get your next book. Free, no sign-up.</p>
+          <p><a href="https://github.com/gadots/quill">Quill</a>: Your meetings never leave your Mac. Records and transcribes on your own machine: no cloud, no bots, nothing shared.</p>
+          <!-- /noscript-list -->
         </noscript>
       </div>
     </div></section>
@@ -261,8 +277,12 @@
       </article>`;
     };
 
+    const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>';
+    const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.2 13.5 8l-9 5.8z"/></svg>';
+
     const startDock = projects => {
       const wrap = document.getElementById("dockwrap"), dock = document.getElementById("dock"), stage = document.getElementById("pop");
+      const glows = [...wrap.querySelectorAll(".glow")];
       const still = matchMedia("(prefers-reduced-motion: reduce)");
       const slide = (p, i) => {
         const site = safe(p.url), repo = safe(p.repo);
@@ -272,18 +292,24 @@
           + `</div></div></article>`;
       };
       // Every preview is built once and stacked in the same grid cell, so the box keeps one size and a switch is only a crossfade.
-      stage.innerHTML = '<div class="view">' + projects.map(slide).join("") + '</div><span class="bar" aria-hidden="true"><i></i></span><span class="tip" aria-hidden="true"></span>';
+      stage.innerHTML = '<div class="view">' + projects.map(slide).join("") + '</div><span class="bar" aria-hidden="true"><i></i></span><span class="tip" aria-hidden="true"></span>'
+        + '<button class="pp" type="button" aria-label="Pause the slideshow">' + PAUSE + '</button>';
       dock.innerHTML = projects.map((p, i) => `<button class="app" type="button" role="tab" id="tab-${i}" aria-controls="pv-${i}" aria-selected="false" tabindex="-1" style="--n:${i}" aria-label="${esc(p.name)}, ${esc(text(p.category))}">${icon(p, 68)}</button>`).join("");
-      const apps = [...dock.children], slides = [...stage.querySelectorAll(".slide")], bar = stage.querySelector(".bar i");
-      let cur = -1, hovering = false, holdTimer = 0;
+      const apps = [...dock.children], slides = [...stage.querySelectorAll(".slide")], bar = stage.querySelector(".bar i"), pp = stage.querySelector(".pp");
+      // The slideshow waits while the mouse is over it, while keyboard focus is in it, for 10 s after a tap, and while it is paused.
+      let cur = -1, glow = 0, hovering = false, focused = false, paused = false, timed = false, holdTimer = 0;
+      const update = () => stage.classList.toggle("hold", hovering || focused || paused || timed);
       const aim = () => {
         const S = stage.getBoundingClientRect(), A = apps[cur].getBoundingClientRect();
         stage.style.setProperty("--tip", Math.max(22, Math.min(S.width - 22, A.left + A.width / 2 - S.left)) + "px");
       };
-      const restartBar = () => { stage.classList.remove("play"); void bar.offsetWidth; if (projects.length > 1 && !still.matches) stage.classList.add("play"); };
+      const restartBar = () => { stage.classList.remove("play"); void bar.offsetWidth; if (projects.length > 1 && !still.matches) stage.classList.add("play");
+        pp.hidden = projects.length < 2 || still.matches; };
       const show = i => {
         if (i === cur) return;
         const dir = cur < 0 ? 0 : (i > cur ? 1 : -1);
+        // If focus is on a link in the preview that is about to hide, it moves to that project's dock icon instead of being lost.
+        const lost = cur >= 0 && slides[cur].contains(document.activeElement);
         slides.forEach((s, j) => {
           const on = j === i, was = j === cur;
           s.style.setProperty("--from", dir); s.style.setProperty("--to", -dir);
@@ -291,18 +317,27 @@
           s.inert = !on;
         });
         apps.forEach((a, j) => { a.classList.toggle("on", j === i); a.setAttribute("aria-selected", j === i); a.tabIndex = j === i ? 0 : -1; });
-        wrap.style.setProperty("--glow", hexToGlow(color(projects[i])));
+        glows[glow].classList.remove("on"); glow = 1 - glow;
+        glows[glow].style.setProperty("--c", hexToGlow(color(projects[i]))); glows[glow].classList.add("on");
         cur = i; aim(); restartBar();
+        if (lost) apps[i].focus({ preventScroll: true });
       };
       const hexToGlow = h => { const n = parseInt(h.slice(1), 16); const mix = c => Math.round(c * .45 + 245 * .55);
         return `rgba(${mix(n >> 16 & 255)},${mix(n >> 8 & 255)},${mix(n & 255)},.5)`; };
-      const hold = ms => { stage.classList.add("hold"); clearTimeout(holdTimer); if (ms) holdTimer = setTimeout(() => { if (!hovering) stage.classList.remove("hold"); }, ms); };
-      const release = () => { hovering = false; clearTimeout(holdTimer); stage.classList.remove("hold"); };
+      const holdFor = ms => { timed = true; update(); clearTimeout(holdTimer); holdTimer = setTimeout(() => { timed = false; update(); }, ms); };
+      const release = () => { hovering = false; timed = false; clearTimeout(holdTimer); update(); };
       apps.forEach((a, i) => {
-        a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; hold(); show(i); } });
-        a.addEventListener("click", () => { show(i); hold(hovering ? 0 : 10000); });
-        a.addEventListener("focus", () => { show(i); hold(); });
-        a.addEventListener("blur", () => { if (!hovering) hold(10000); });
+        a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; update(); show(i); } });
+        a.addEventListener("click", () => { show(i); if (!hovering) holdFor(10000); });
+        a.addEventListener("focus", () => show(i));
+      });
+      // Only keyboard focus holds the slideshow; a tap on a phone also focuses the icon, and that hold ends after 10 s.
+      wrap.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { focused = true; update(); } });
+      wrap.addEventListener("focusout", e => { if (!wrap.contains(e.relatedTarget)) { focused = false; holdFor(10000); } });
+      pp.addEventListener("click", () => {
+        paused = !paused; update();
+        pp.innerHTML = paused ? PLAY : PAUSE;
+        pp.setAttribute("aria-label", paused ? "Play the slideshow" : "Pause the slideshow");
       });
       dock.addEventListener("keydown", e => {
         const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -310,7 +345,7 @@
         if (to >= 0) { e.preventDefault(); apps[to].focus(); }
       });
       [dock, stage].forEach(el => {
-        el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; hold(); } });
+        el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; update(); } });
         el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") release(); });
       });
       bar.addEventListener("animationend", () => { if (!document.hidden) show((cur + 1) % projects.length); else restartBar(); });
@@ -320,15 +355,21 @@
       new ResizeObserver(() => { const t = stage.querySelector(".tip"); t.style.transition = "none"; aim(); void t.offsetWidth; t.style.transition = ""; }).observe(wrap);
     };
 
-    const list = document.getElementById("list");
-    fetch("projects.json", { cache: "no-cache" })
+    const list = document.getElementById("list"), dockwrap = document.getElementById("dockwrap");
+    const load = () => fetch("projects.json", { cache: "no-cache" })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(({ projects = [] }) => {
         const items = projects.filter(p => p && p.name).sort((a, b) => (b.featured === true) - (a.featured === true));
         list.innerHTML = items.map(card).join("");
+        dockwrap.hidden = !items.length;
         if (items.length) startDock(items);
       })
-      .catch(() => { document.getElementById("dockwrap").hidden = true; list.innerHTML = '<p class="note">The project list didn\'t load. Try again in a moment.</p>'; });
+      .catch(() => {
+        dockwrap.hidden = true;
+        list.innerHTML = '<div class="note"><p>The project list didn\'t load.</p><button class="btn" type="button" id="retry">Try again</button></div>';
+        document.getElementById("retry").addEventListener("click", () => { list.innerHTML = '<p class="note">Loading the projects…</p>'; load(); });
+      });
+    load();
   }
   </script>
 </body>

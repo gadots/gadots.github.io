@@ -20,6 +20,7 @@ Usage:
 import argparse
 import base64
 import datetime as dt
+import html
 import json
 import re
 import shutil
@@ -138,6 +139,26 @@ def copy_site(out):
         shutil.copy2(ROOT / f, dest)
 
 
+def text_en(v):
+    return v.get("en", "") if isinstance(v, dict) else (v or "")
+
+
+def write_noscript(out, entries):
+    """Writes the project list into index.html's <noscript> block, so the page lists every project without JavaScript."""
+    page = out / "index.html"
+    s = page.read_text()
+    start, end = "<!-- noscript-list", "<!-- /noscript-list -->"
+    a, b = s.find(start), s.find(end)
+    if a < 0 or b < a:
+        raise BuildError("index.html: the <!-- noscript-list --> markers are missing")
+    a = s.index("-->", a) + 3
+    rows = []
+    for e in entries:
+        href = next((u for u in (e.get("url"), e.get("repo")) if isinstance(u, str) and u.startswith("https://")), "#quests")
+        rows.append(f'\n          <p><a href="{html.escape(href)}">{html.escape(e["name"])}</a>: {html.escape(text_en(e.get("tagline")))}</p>')
+    page.write_text(s[:a] + "".join(rows) + "\n          " + s[b:])
+
+
 def build(out, includes, discover=True):
     validator = Draft202012Validator(json.loads((ROOT / "schema/project.schema.json").read_text()))
     if out.exists():
@@ -183,6 +204,7 @@ def build(out, includes, discover=True):
         "note": "Built by scripts/build.py from repos with the gadots-hub topic plus projects.manual.json. Don't edit by hand.",
         "projects": entries,
     }, indent=2, ensure_ascii=False) + "\n")
+    write_noscript(out, entries)
     return entries
 
 
